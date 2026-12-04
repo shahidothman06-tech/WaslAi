@@ -35,12 +35,6 @@
     "ok": "Platform online",
     "down": "Platform unreachable"
   },
-  "home": {
-    "title": "Build AI agents that work for your business",
-    "subtitle": "Create, discover and run intelligent agents in Arabic and English. No code required.",
-    "primaryCta": "Get started",
-    "secondaryCta": "View design system"
-  },
   "ui": {
     "title": "Design system",
     "subtitle": "Wasl AI components in both languages and themes.",
@@ -71,5 +65,186 @@
     "dialogTitle": "Create a new agent",
     "dialogBody": "Describe what your agent should do, and Wasl AI will draft it for you.",
     "sidebar": "Sidebar"
+  },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "agents": "Agents",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "login": "Log in",
+      "signup": "Get started"
+    },
+    "hero": {
+      "badge": "Built for Saudi businesses",
+      "title": "AI agents that do the work, in Arabic and English",
+      "subtitle": "Wasl AI lets you create intelligent agents that understand your instructions, use your tools and deliver results. No code required.",
+      "primaryCta": "Start free",
+      "secondaryCta": "Explore agents",
+      "note": "Free plan available. No credit card needed."
+    },
+    "preview": {
+      "agentName": "Customer Support Agent",
+      "status": "Online",
+      "userMessage": "A customer asked when order #4821 will arrive in Jeddah.",
+      "agentMessage": "Order #4821 shipped yesterday and should arrive in Jeddah on Sunday. I drafted a reply for the customer.",
+      "approvalTitle": "Send email to customer?",
+      "approvalBody": "This action leaves Wasl AI and needs your approval.",
+      "approve": "Approve",
+      "reject": "Edit first"
+    },
+    "features": {
+      "title": "Everything your team needs to work with AI agents",
+      "subtitle": "One platform to build, find, automate and manage agents.",
+      "builder": {
+        "title": "Agent Builder",
+        "body": "Describe the job in plain language. Give your agent a name, a personality, goals, tools and knowledge, then test it before you publish."
+      },
+      "marketplace": {
+        "title": "Agent Marketplace",
+        "body": "Start in minutes with ready-made agents for marketing, sales, support, HR, research, finance, e-commerce and productivity."
+      },
+      "automation": {
+        "title": "Automation",
+        "body": "Classify inquiries, answer emails, process website leads and prepare reports automatically, connected to the apps you already use."
+      },
+      "workspace": {
+        "title": "Your AI workspace",
+        "body": "Agents, workflows, conversations, documents and activity history in one place, with clear usage tracking."
+      }
+    },
+    "how": {
+      "title": "From idea to working agent in three steps",
+      "step1": {
+        "title": "Describe",
+        "body": "Tell Wasl AI what you need, in Arabic or English."
+      },
+      "step2": {
+        "title": "Connect",
+        "body": "Add your documents and the tools your agent may use."
+      },
+      "step3": {
+        "title": "Approve and run",
+        "body": "Your agent works, and asks you before any action that leaves the platform."
+      }
+    },
+    "agents": {
+      "title": "Meet your first five agents",
+      "subtitle": "Ready to use from day one, and fully customizable.",
+      "marketing": {
+        "title": "Marketing Agent",
+        "body": "Creates marketing strategies, social media content and campaign ideas."
+      },
+      "sales": {
+        "title": "Sales Agent",
+        "body": "Organizes leads, analyzes prospects and prepares follow-ups."
+      },
+      "support": {
+        "title": "Customer Support Agent",
+        "body": "Understands customer questions and drafts accurate responses."
+      },
+      "research": {
+        "title": "Research Agent",
+        "body": "Researches topics and prepares structured reports."
+      },
+      "assistant": {
+        "title": "Business Assistant",
+        "body": "Handles everyday business tasks and keeps information organized."
+      }
+    },
+    "trust": {
+      "title": "You stay in control",
+      "approvals": {
+        "title": "Approval before action",
+        "body": "Agents never send, post or change anything outside Wasl AI without your permission."
+      },
+      "arabic": {
+        "title": "Arabic first",
+        "body": "A full right-to-left experience, and agents that write natural Arabic and English."
+      },
+      "security": {
+        "title": "Secure by design",
+        "body": "Role-based access, encrypted credentials, and a complete activity log."
+      }
+    },
+    "pricing": {
+      "title": "Plans that grow with you",
+      "subtitle": "Start free. Paid plans launch soon.",
+      "popular": "Most popular",
+      "free": {
+        "name": "Free",
+        "price": "Free",
+        "desc": "For trying Wasl AI",
+        "f1": "A few agents",
+        "f2": "Limited monthly AI usage",
+        "f3": "Core features",
+        "cta": "Start free"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "Coming soon",
+        "desc": "For professionals and freelancers",
+        "f1": "More agents",
+        "f2": "Higher usage limits",
+        "f3": "Advanced tools and more integrations",
+        "cta": "Join the waitlist"
+      },
+      "business": {
+        "name": "Business",
+        "price": "Coming soon",
+        "desc": "For growing teams",
+        "f1": "Team workspaces and shared agents",
+        "f2": "Advanced automation",
+        "f3": "Usage management",
+        "cta": "Join the waitlist"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "Custom",
+        "desc": "For large organizations",
+        "f1": "Custom integrations",
+        "f2": "Advanced permissions and private deployment",
+        "f3": "Dedicated support",
+        "cta": "Contact us"
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": {
+        "q": "Do I need to know how to code?",
+        "a": "No. You create agents by describing what they should do. Developers can go further with integrations and APIs."
+      },
+      "q2": {
+        "q": "Does Wasl AI support Arabic?",
+        "a": "Yes. The whole platform works in Arabic and English, including right-to-left layouts, and agents can reply in either language."
+      },
+      "q3": {
+        "q": "Can an agent take actions without my permission?",
+        "a": "No. Any action that leaves Wasl AI, such as sending an email or updating another app, waits for your approval."
+      },
+      "q4": {
+        "q": "Which AI models does Wasl AI use?",
+        "a": "Wasl AI works with leading model providers, including Anthropic Claude and OpenAI, and picks the right model for each task."
+      },
+      "q5": {
+        "q": "Is there a free plan?",
+        "a": "Yes. The free plan lets you try agents with a monthly usage allowance. Paid plans are coming soon."
+      }
+    },
+    "cta": {
+      "title": "Ready to put AI agents to work?",
+      "subtitle": "Create your first agent in minutes.",
+      "button": "Start free"
+    },
+    "footer": {
+      "rights": "All rights reserved.",
+      "madeIn": "Made for Saudi Arabia and the GCC.",
+      "product": "Product",
+      "company": "Company",
+      "about": "About",
+      "contact": "Contact",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    }
   }
 }
