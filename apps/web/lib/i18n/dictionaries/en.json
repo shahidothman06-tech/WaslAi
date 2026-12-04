@@ -246,5 +246,85 @@
       "privacy": "Privacy",
       "terms": "Terms"
     }
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "fullName": "Full name",
+    "newPassword": "New password",
+    "passwordHint": "At least 8 characters.",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Log in to your Wasl AI workspace.",
+      "submit": "Log in",
+      "forgot": "Forgot password?",
+      "noAccount": "New to Wasl AI?",
+      "signupLink": "Create an account"
+    },
+    "signup": {
+      "title": "Create your account",
+      "subtitle": "Start free. No credit card needed.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Log in",
+      "terms": "By creating an account you agree to our terms and privacy policy."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we'll send you a reset link.",
+      "submit": "Send reset link",
+      "sent": "If an account exists for that email, a reset link is on its way. Check your inbox.",
+      "back": "Back to log in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "submit": "Update password",
+      "done": "Your password was updated. Log in with your new password.",
+      "missingToken": "This reset link is incomplete. Request a new one."
+    },
+    "verify": {
+      "title": "Email verification",
+      "verifying": "Verifying your email…",
+      "done": "Your email is verified.",
+      "continue": "Go to dashboard",
+      "missingToken": "This verification link is incomplete."
+    },
+    "banner": {
+      "unverified": "Please confirm your email address. We sent you a link.",
+      "resend": "Resend email",
+      "resent": "Sent. Check your inbox."
+    },
+    "logout": "Log out",
+    "submitting": "Please wait…"
+  },
+  "errors": {
+    "invalid_credentials": "Incorrect email or password.",
+    "account_locked": "Too many failed attempts. Try again in 15 minutes.",
+    "email_taken": "An account with this email already exists.",
+    "invalid_token": "This link is invalid or has expired.",
+    "rate_limited": "Too many attempts. Please wait a minute and try again.",
+    "validation_error": "Please check the highlighted fields.",
+    "unauthorized": "Please log in to continue.",
+    "network": "Can't reach Wasl AI. Check your connection and try again.",
+    "unknown": "Something went wrong. Please try again."
+  },
+  "dashboard": {
+    "welcome": "Welcome, {name}",
+    "intro": "Your workspace is ready. Agents, automations and analytics arrive in the next milestones.",
+    "workspace": "Workspace",
+    "plan": "Plan",
+    "role": "Role",
+    "plans": {
+      "free": "Free",
+      "pro": "Pro",
+      "business": "Business",
+      "enterprise": "Enterprise"
+    },
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Member",
+      "viewer": "Viewer"
+    }
   }
 }
