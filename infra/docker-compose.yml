@@ -27,6 +27,11 @@ services:
       ENVIRONMENT: ${ENVIRONMENT:-development}
       LOG_JSON: ${LOG_JSON:-false}
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-wasl}:${POSTGRES_PASSWORD:-wasl}@db:5432/${POSTGRES_DB:-wasl}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-20}
+      # The API is only reached through the web app (and Caddy in production), so trust their
+      # X-Forwarded-For. Production must put Caddy in front: it replaces client-sent XFF headers.
+      FORWARDED_ALLOW_IPS: "*"
     depends_on:
       db:
         condition: service_healthy

@@ -205,6 +205,6 @@ CI on GitHub Actions runs lint, type-check and tests on every PR. Tests never ca
 ## 8. Deployment
 
 - **Development**: `docker compose up` on your machine. Cost: $0 plus model usage.
-- **Staging/production (from end of Phase 2)**: one VPS (2 vCPU / 4 GB is enough to start) running the same compose file with Caddy for HTTPS. Postgres runs on the same box with nightly `pg_dump` backups to off-server storage.
+- **Staging/production (from end of Phase 2)**: one VPS (2 vCPU / 4 GB is enough to start) running the same compose file with Caddy for HTTPS. Caddy must be the only public entry point: it replaces any client-sent `X-Forwarded-For`, which the API relies on for per-IP rate limits. Postgres runs on the same box with nightly `pg_dump` backups to off-server storage.
 - Optional split: frontend on a free/cheap static-edge host, but keeping everything on one box is simpler and cheaper at this stage.
 - **Data residency**: European VPS providers are cheapest. If enterprise customers need data inside Saudi Arabia, the same containers move to a KSA cloud region; nothing in the code depends on the host. This is a Phase 5+ decision.

@@ -65,8 +65,10 @@ jobs:
       - run: npm run build
 
   docker:
-    name: Docker stack (build + smoke test)
+    name: Docker stack (build, smoke test, end-to-end)
     runs-on: ubuntu-latest
+    env:
+      RATE_LIMIT_PER_MINUTE: "1000"
     steps:
       - uses: actions/checkout@v4
       - run: docker compose -f infra/docker-compose.yml up --build -d
@@ -80,5 +82,18 @@ jobs:
           done
           docker compose -f infra/docker-compose.yml logs
           exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: End-to-end tests (Playwright)
+        working-directory: apps/web
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test --trace off
+      - if: failure()
+        run: docker compose -f infra/docker-compose.yml logs
       - if: always()
         run: docker compose -f infra/docker-compose.yml down -v

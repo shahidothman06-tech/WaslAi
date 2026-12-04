@@ -17,6 +17,7 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { ApiStatus } from "@/components/api-status";
 import { ProductPreview } from "@/components/marketing/product-preview";
@@ -103,10 +104,10 @@ export default async function LandingPage() {
             <p className="text-lg text-muted-foreground text-balance lg:max-w-xl">{l.hero.subtitle}</p>
             <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
               <Button asChild variant="gradient" size="lg">
-                <a href="#pricing">
+                <Link href={`/${locale}/signup`}>
                   {l.hero.primaryCta}
                   <Arrow aria-hidden />
-                </a>
+                </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <a href="#agents">{l.hero.secondaryCta}</a>
@@ -214,7 +215,7 @@ export default async function LandingPage() {
               </ul>
               {plan.key === "free" ? (
                 <Button asChild variant="gradient" className="w-full">
-                  <a href={`/${locale}/signup`}>{plan.cta}</a>
+                  <Link href={`/${locale}/signup`}>{plan.cta}</Link>
                 </Button>
               ) : (
                 <Button variant={plan.highlight ? "primary" : "outline"} className="w-full" disabled>
@@ -250,10 +251,10 @@ export default async function LandingPage() {
           <h2 className="text-3xl font-bold text-balance">{l.cta.title}</h2>
           <p className="mt-3 text-white/75">{l.cta.subtitle}</p>
           <Button asChild variant="gradient" size="lg" className="mt-8">
-            <a href="#pricing">
+            <Link href={`/${locale}/signup`}>
               {l.cta.button}
               <Arrow aria-hidden />
-            </a>
+            </Link>
           </Button>
           <div className="mt-6 [&_p]:text-white/60">
             <ApiStatus />

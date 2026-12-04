@@ -29,8 +29,11 @@ export function SiteHeader({ locale, t }: { locale: Locale; t: Dictionary }) {
         <div className="flex items-center gap-2">
           <ThemeToggle className="hidden sm:inline-flex" />
           <LocaleSwitcher />
-          <Button asChild size="sm" variant="gradient" className="hidden sm:inline-flex">
-            <a href="#pricing">{t.landing.nav.signup}</a>
+          <Button asChild size="sm" variant="ghost" className="hidden sm:inline-flex">
+            <Link href={`/${locale}/login`}>{t.landing.nav.login}</Link>
+          </Button>
+          <Button asChild size="sm" variant="gradient">
+            <Link href={`/${locale}/signup`}>{t.landing.nav.signup}</Link>
           </Button>
         </div>
       </div>

@@ -1,10 +1,23 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE, isLocale, negotiateLocale } from "@/lib/i18n/config";
 
-/** Send visitors without a locale prefix to /ar/... or /en/... */
+const SESSION_COOKIE = "wasl_session";
+
+/** Send visitors without a locale prefix to /ar/... or /en/..., and guests away from the dashboard. */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (isLocale(pathname.split("/")[1])) return;
+  const [, first, second] = pathname.split("/");
+  if (isLocale(first)) {
+    // Optimistic check only (no DB call here): without a session cookie, go to login.
+    // The API verifies the session on every request.
+    if (second === "dashboard" && !request.cookies.has(SESSION_COOKIE)) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/${first}/login`;
+      url.search = `?next=${encodeURIComponent(pathname)}`;
+      return NextResponse.redirect(url);
+    }
+    return;
+  }
 
   const locale = negotiateLocale(
     request.cookies.get(LOCALE_COOKIE)?.value,
