@@ -40,6 +40,17 @@ class ResetPasswordIn(TokenIn):
     password: Password
 
 
+class ProfileIn(BaseModel):
+    full_name: Annotated[str, Field(min_length=1, max_length=120)] | None = None
+    locale: Literal["ar", "en"] | None = None
+    theme: Literal["light", "dark", "system"] | None = None
+
+
+class ChangePasswordIn(BaseModel):
+    current_password: Annotated[str, Field(min_length=1, max_length=128)]
+    new_password: Password
+
+
 class UserOut(BaseModel):
     id: uuid.UUID
     email: str
@@ -156,6 +167,26 @@ async def logout_all(user: CurrentUser, response: Response, db: DbSession) -> Ok
 @router.get("/me")
 async def me(user: CurrentUser, db: DbSession) -> MeOut:
     return await _me(db, user)
+
+
+@router.patch("/me")
+async def update_me(body: ProfileIn, user: CurrentUser, db: DbSession) -> MeOut:
+    """Update name, language and theme preferences."""
+    await auth_service.update_profile(
+        db, user, full_name=body.full_name, locale=body.locale, theme=body.theme
+    )
+    return await _me(db, user)
+
+
+@router.post("/change-password", dependencies=[RateLimited])
+async def change_password(
+    body: ChangePasswordIn, request: Request, user: CurrentUser, db: DbSession
+) -> OkOut:
+    """Change password; every other session is signed out."""
+    await auth_service.change_password(
+        db, user, body.current_password, body.new_password, keep_token=session_token(request) or ""
+    )
+    return OkOut()
 
 
 @router.post("/verify-email", dependencies=[RateLimited])

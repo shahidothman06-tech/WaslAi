@@ -306,7 +306,8 @@
     "validation_error": "Please check the highlighted fields.",
     "unauthorized": "Please log in to continue.",
     "network": "Can't reach Wasl AI. Check your connection and try again.",
-    "unknown": "Something went wrong. Please try again."
+    "unknown": "Something went wrong. Please try again.",
+    "wrong_password": "Current password is incorrect."
   },
   "dashboard": {
     "welcome": "Welcome, {name}",
@@ -325,6 +326,56 @@
       "admin": "Admin",
       "member": "Member",
       "viewer": "Viewer"
+    },
+    "quickCreate": "Create agent",
+    "stats": {
+      "totalAgents": "Total agents",
+      "activeWorkflows": "Active workflows",
+      "tasksCompleted": "Tasks completed"
+    },
+    "recentActivity": "Recent activity",
+    "noActivity": "No activity yet.",
+    "agentPerformance": "Agent performance",
+    "noPerformance": "Performance appears here once your agents start working.",
+    "getStarted": "Get started",
+    "getStartedBody": "Your first agents arrive in Phase 2: pick a ready-made agent or build your own from a description.",
+    "loadError": "Couldn't load the dashboard.",
+    "retry": "Try again",
+    "actions": {
+      "workspace_created": "Workspace created",
+      "user_logged_in": "Logged in",
+      "user_profile_updated": "Profile updated",
+      "user_password_changed": "Password changed",
+      "user_password_reset": "Password reset",
+      "user_email_verified": "Email verified"
     }
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "profileBody": "Your name and how Wasl AI looks for you.",
+    "language": "Language",
+    "theme": "Theme",
+    "save": "Save changes",
+    "saved": "Saved.",
+    "security": "Security",
+    "securityBody": "Change your password. Other devices will be signed out.",
+    "currentPassword": "Current password",
+    "changePassword": "Change password",
+    "passwordChanged": "Password changed. Other devices were signed out.",
+    "sessions": "Sessions",
+    "sessionsBody": "Sign out on every device, including this one.",
+    "signOutEverywhere": "Sign out everywhere"
+  },
+  "comingSoon": {
+    "phase": "Arrives in Phase {n}",
+    "back": "Back to overview",
+    "explore": "Browse ready-made agents for marketing, sales, support, HR, research, finance, e-commerce and productivity.",
+    "myAgents": "All the agents in your workspace, with their status and recent conversations.",
+    "builder": "Create an agent from a plain-language description, give it tools and knowledge, and test it before publishing.",
+    "automations": "Automate repetitive work: triggers, agent steps and approvals, connected to your apps.",
+    "knowledge": "Upload documents so your agents can answer from your own information.",
+    "integrations": "Connect Gmail, Google Sheets, webhooks and more through secure, approved connections.",
+    "analytics": "Usage, costs and how well each agent performs."
   }
 }

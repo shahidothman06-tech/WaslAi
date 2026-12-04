@@ -134,6 +134,8 @@ export function SignupForm() {
           locale,
         },
       });
+      // Full navigation so the dashboard starts from a fresh session state.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intentional full reload
       window.location.assign(`/${locale}/dashboard`);
     });
   }
