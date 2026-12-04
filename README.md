@@ -50,7 +50,7 @@ The frontend proxies `/api/*` to the backend, so the browser only ever talks to 
 
 ```bash
 cd apps/api && uv run ruff check . && uv run ruff format --check . && uv run mypy app && uv run pytest
-cd apps/web && npm run lint && npm run typecheck && npm run build
+cd apps/web && npm run lint && npm run typecheck && npm test && npm run build
 ```
 
 ## Rules of the road

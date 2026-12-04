@@ -1,0 +1,75 @@
+{
+  "common": {
+    "appName": "Wasl AI",
+    "tagline": "Intelligent Agents. Smarter Business.",
+    "comingSoon": "Coming soon",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "cancel": "Cancel",
+    "save": "Save",
+    "continue": "Continue"
+  },
+  "locale": {
+    "label": "Language",
+    "switchTo": "العربية"
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "nav": {
+    "overview": "Overview",
+    "explore": "Explore Agents",
+    "myAgents": "My Agents",
+    "builder": "Agent Builder",
+    "automations": "Automations",
+    "knowledge": "Knowledge Base",
+    "integrations": "Integrations",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  },
+  "apiStatus": {
+    "checking": "Checking connection…",
+    "ok": "Platform online",
+    "down": "Platform unreachable"
+  },
+  "home": {
+    "title": "Build AI agents that work for your business",
+    "subtitle": "Create, discover and run intelligent agents in Arabic and English. No code required.",
+    "primaryCta": "Get started",
+    "secondaryCta": "View design system"
+  },
+  "ui": {
+    "title": "Design system",
+    "subtitle": "Wasl AI components in both languages and themes.",
+    "buttons": "Buttons",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "outline": "Outline",
+    "ghost": "Ghost",
+    "destructive": "Delete",
+    "inputs": "Form fields",
+    "agentName": "Agent name",
+    "agentNamePlaceholder": "e.g. Riyadh Sales Assistant",
+    "email": "Email",
+    "badges": "Badges",
+    "active": "Active",
+    "draft": "Draft",
+    "new": "New",
+    "cards": "Cards",
+    "agentCardTitle": "Marketing Agent",
+    "agentCardBody": "Creates marketing strategies, social media content and campaign ideas.",
+    "stats": "Stat cards",
+    "totalAgents": "Total agents",
+    "activeWorkflows": "Active workflows",
+    "tasksCompleted": "Tasks completed",
+    "vsLastMonth": "vs last month",
+    "dialog": "Dialog",
+    "openDialog": "Create agent",
+    "dialogTitle": "Create a new agent",
+    "dialogBody": "Describe what your agent should do, and Wasl AI will draft it for you.",
+    "sidebar": "Sidebar"
+  }
+}

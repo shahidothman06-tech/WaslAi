@@ -87,8 +87,8 @@ A monorepo keeps one PR per feature across frontend and backend, which matters w
 ## 4. Frontend
 
 - **Next.js (App Router) + TypeScript**, server components for pages, client components for chat and the builder.
-- **Tailwind CSS + shadcn/ui** (copied-in Radix components, no license cost). Brand tokens as CSS variables: deep navy `#0B1530`, electric blue `#2563FF`, white, purple accent `#7C5CFF`. Dark and light themes via `next-themes`.
-- **i18n with `next-intl`**: locale in the URL (`/ar/...`, `/en/...`), Arabic is the default for Saudi visitors. `<html dir>` set from the locale. Fonts: IBM Plex Sans Arabic + Inter, self-hosted via `next/font`.
+- **Tailwind CSS + shadcn/ui** (copied-in Radix components, no license cost). Brand tokens as CSS variables: deep navy `#0B1530`, electric blue `#2563FF`, white, purple accent `#7C5CFF`. Dark and light themes via `next-themes`. A living component reference lives at `/ar/ui` and `/en/ui`.
+- **i18n with Next.js built-in routing** (`app/[lang]`, `next/root-params`, JSON dictionaries; no extra library): locale in the URL (`/ar/...`, `/en/...`), Arabic is the default for Saudi visitors. `<html dir>` set from the locale. Fonts: IBM Plex Sans Arabic + Inter, self-hosted via `next/font`.
 - **Data fetching**: a small typed API client generated from FastAPI's OpenAPI schema (`openapi-typescript`), with TanStack Query on the client.
 - **Streaming chat**: Server-Sent Events from FastAPI, rendered token by token; tool calls and approval requests render as cards in the message list.
 - No API keys or secrets ever reach the browser. The browser only holds an httpOnly session cookie.

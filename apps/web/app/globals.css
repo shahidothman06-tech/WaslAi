@@ -1,31 +1,112 @@
 @import "tailwindcss";
 
-/* Brand tokens. The full design system (dark/light themes, components) arrives in Milestone 1.2. */
+/* Dark mode follows the `.dark` class set by next-themes on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Wasl AI design tokens.
+ * Brand: deep navy, electric blue, white, subtle purple accents.
+ */
 :root {
-  --navy: #0b1530;
-  --electric: #2563ff;
-  --violet: #7c5cff;
+  --navy-950: #070e22;
+  --navy-900: #0b1530;
+  --navy-800: #13214a;
+  --navy-700: #1c2d5e;
+  --electric-500: #2563ff;
+  --electric-400: #4d82ff;
+  --violet-500: #7c5cff;
+
   --background: #ffffff;
   --foreground: #0b1530;
+  --card: #ffffff;
+  --card-foreground: #0b1530;
+  --muted: #f3f5fb;
+  --muted-foreground: #5b6685;
+  --border: #e3e7f2;
+  --input: #d6dcec;
+  --ring: #2563ff;
+  --primary: #2563ff;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2ff;
+  --secondary-foreground: #1c2d5e;
+  --accent: #7c5cff;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #059669;
+  --sidebar: #0b1530;
+  --sidebar-foreground: #c9d2ec;
+  --sidebar-active: #13214a;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #070e22;
+  --foreground: #eef2ff;
+  --card: #0b1530;
+  --card-foreground: #eef2ff;
+  --muted: #13214a;
+  --muted-foreground: #9aa6c8;
+  --border: #1c2d5e;
+  --input: #26386e;
+  --ring: #4d82ff;
+  --primary: #4d82ff;
+  --primary-foreground: #ffffff;
+  --secondary: #13214a;
+  --secondary-foreground: #dfe6ff;
+  --accent: #8f74ff;
+  --destructive: #ef4444;
+  --success: #34d399;
+  --sidebar: #050a19;
+  --sidebar-active: #13214a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-navy: var(--navy);
-  --color-electric: var(--electric);
-  --color-violet: var(--violet);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-navy: var(--navy-900);
+  --color-electric: var(--electric-500);
+  --color-violet: var(--violet-500);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-latin), var(--font-arabic), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b1530;
-    --foreground: #f5f7ff;
+/* Arabic text reads better with the Arabic face first. */
+:lang(ar) {
+  --font-sans: var(--font-arabic), var(--font-latin), system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
 }
