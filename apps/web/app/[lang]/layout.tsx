@@ -18,12 +18,24 @@ export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const t = await getDictionary();
   return {
     title: { default: `${t.common.appName} · ${t.common.tagline}`, template: `%s · ${t.common.appName}` },
-    description: t.common.tagline,
-    alternates: { languages: { ar: "/ar", en: "/en" } },
+    description: t.landing.hero.subtitle,
+    metadataBase: new URL(siteUrl),
+    alternates: { canonical: `/${locale}`, languages: { ar: "/ar", en: "/en" } },
+    openGraph: {
+      type: "website",
+      siteName: t.common.appName,
+      title: `${t.common.appName} · ${t.common.tagline}`,
+      description: t.landing.hero.subtitle,
+      locale: locale === "ar" ? "ar_SA" : "en_US",
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
