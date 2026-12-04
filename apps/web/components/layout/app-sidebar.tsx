@@ -1,39 +1,13 @@
 "use client";
 
-import {
-  BarChart3,
-  Blocks,
-  BookOpen,
-  Bot,
-  Compass,
-  LayoutDashboard,
-  Menu,
-  Settings,
-  Sparkles,
-  Workflow,
-  type LucideIcon,
-} from "lucide-react";
+import { Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { NAV_ICONS, NAV_ITEMS } from "./nav-items";
 import { useI18n } from "@/lib/i18n/provider";
 import { cn } from "@/lib/utils";
-
-type NavKey = keyof Dictionary["nav"];
-
-export const NAV_ITEMS: { key: NavKey; href: string; icon: LucideIcon }[] = [
-  { key: "overview", href: "/dashboard", icon: LayoutDashboard },
-  { key: "explore", href: "/dashboard/explore", icon: Compass },
-  { key: "myAgents", href: "/dashboard/agents", icon: Bot },
-  { key: "builder", href: "/dashboard/builder", icon: Sparkles },
-  { key: "automations", href: "/dashboard/automations", icon: Workflow },
-  { key: "knowledge", href: "/dashboard/knowledge", icon: BookOpen },
-  { key: "integrations", href: "/dashboard/integrations", icon: Blocks },
-  { key: "analytics", href: "/dashboard/analytics", icon: BarChart3 },
-  { key: "settings", href: "/dashboard/settings", icon: Settings },
-];
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const { locale, t } = useI18n();
@@ -42,7 +16,8 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav aria-label={t.common.appName}>
       <ul className="space-y-1">
-        {NAV_ITEMS.map(({ key, href, icon: Icon }) => {
+        {NAV_ITEMS.map(({ key, href }) => {
+          const Icon = NAV_ICONS[key];
           const fullHref = `/${locale}${href}`;
           const active =
             href === "/dashboard" ? pathname === fullHref : pathname.startsWith(fullHref);

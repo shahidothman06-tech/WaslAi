@@ -21,6 +21,7 @@ from app.core.security import (
 )
 from app.models import ActivityLog, AuthToken, Session, User, Workspace, WorkspaceMember
 from app.models.workspace import WorkspaceRole
+from app.services import activity
 from app.services.email import get_email_sender, render
 
 log = get_logger(__name__)
@@ -131,6 +132,7 @@ async def login(
             user_agent=(client.user_agent or "")[:512] or None,
         )
     )
+    await activity.record(db, actor_user_id=user.id, action="user.logged_in")
     await db.commit()
     log.info("user_logged_in", user_id=str(user.id))
     return user, raw
@@ -209,7 +211,9 @@ async def resend_verification(db: AsyncSession, user: User) -> None:
 
 async def verify_email(db: AsyncSession, raw: str) -> User:
     user = await _consume_token(db, raw, "verify_email")
-    user.email_verified_at = user.email_verified_at or _now()
+    if user.email_verified_at is None:
+        user.email_verified_at = _now()
+        await activity.record(db, actor_user_id=user.id, action="user.email_verified")
     await db.commit()
     return user
 
@@ -230,5 +234,48 @@ async def reset_password(db: AsyncSession, raw: str, new_password: str) -> None:
     # Proving control of the inbox also verifies the email.
     user.email_verified_at = user.email_verified_at or _now()
     await db.execute(delete(Session).where(Session.user_id == user.id))
+    await activity.record(db, actor_user_id=user.id, action="user.password_reset")
     await db.commit()
     log.info("password_reset", user_id=str(user.id))
+
+
+class WrongPasswordError(AppError):
+    status_code = 400
+    code = "wrong_password"
+
+
+async def change_password(
+    db: AsyncSession, user: User, current_password: str, new_password: str, keep_token: str
+) -> None:
+    """Change password and sign out every other session (the current one stays)."""
+    if not verify_password(user.password_hash, current_password):
+        raise WrongPasswordError("Current password is incorrect")
+    user.password_hash = hash_password(new_password)
+    await db.execute(
+        delete(Session).where(
+            Session.user_id == user.id, Session.token_hash != hash_token(keep_token)
+        )
+    )
+    await activity.record(db, actor_user_id=user.id, action="user.password_changed")
+    await db.commit()
+
+
+async def update_profile(
+    db: AsyncSession, user: User, *, full_name: str | None, locale: str | None, theme: str | None
+) -> User:
+    changed = []
+    if full_name is not None and full_name.strip() != user.full_name:
+        user.full_name = full_name.strip()
+        changed.append("full_name")
+    if locale is not None and locale != user.locale:
+        user.locale = locale
+        changed.append("locale")
+    if theme is not None and theme != user.theme:
+        user.theme = theme
+        changed.append("theme")
+    if changed:
+        await activity.record(
+            db, actor_user_id=user.id, action="user.profile_updated", metadata={"fields": changed}
+        )
+        await db.commit()
+    return user

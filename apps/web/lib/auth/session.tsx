@@ -11,6 +11,8 @@ type SessionState =
 type SessionValue = SessionState & {
   refresh: () => Promise<void>;
   logout: () => Promise<void>;
+  /** Replace the session data after a profile update. */
+  setMe: (me: Me) => void;
 };
 
 const SessionContext = createContext<SessionValue | null>(null);
@@ -47,8 +49,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const setMe = useCallback((me: Me) => setState({ status: "authenticated", me }), []);
+
   return (
-    <SessionContext.Provider value={{ ...state, refresh, logout }}>{children}</SessionContext.Provider>
+    <SessionContext.Provider value={{ ...state, refresh, logout, setMe }}>
+      {children}
+    </SessionContext.Provider>
   );
 }
 
