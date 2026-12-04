@@ -7,13 +7,16 @@ from sqlalchemy import text
 
 os.environ.setdefault("ENVIRONMENT", "test")
 os.environ.setdefault("LOG_JSON", "false")
+os.environ.setdefault("TEST_MODEL_DELAY_MS", "0")
 
 from app.core.rate_limit import rate_limiter  # noqa: E402
 from app.db.session import dispose_engine, get_sessionmaker  # noqa: E402
 from app.main import create_app  # noqa: E402
 from app.services.email import ConsoleEmailSender, set_email_sender  # noqa: E402
 
-APP_TABLES = "activity_log, workspace_members, workspaces, auth_tokens, sessions, users"
+APP_TABLES = (
+    "usage_events, activity_log, workspace_members, workspaces, auth_tokens, sessions, users"
+)
 
 
 @pytest.fixture

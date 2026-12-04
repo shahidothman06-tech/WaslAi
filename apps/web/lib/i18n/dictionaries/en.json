@@ -24,6 +24,7 @@
     "explore": "Explore Agents",
     "myAgents": "My Agents",
     "builder": "Agent Builder",
+    "playground": "Try AI",
     "automations": "Automations",
     "knowledge": "Knowledge Base",
     "integrations": "Integrations",
@@ -307,7 +308,15 @@
     "unauthorized": "Please log in to continue.",
     "network": "Can't reach Wasl AI. Check your connection and try again.",
     "unknown": "Something went wrong. Please try again.",
-    "wrong_password": "Current password is incorrect."
+    "wrong_password": "Current password is incorrect.",
+    "model_unavailable": "This model isn't available right now.",
+    "no_models": "No AI model is set up on the server yet.",
+    "provider_auth": "The AI provider rejected the server's API key.",
+    "provider_unavailable": "The AI provider is unavailable. Try again shortly.",
+    "provider_error": "The AI provider returned an error. Try again.",
+    "too_long": "This conversation is too long. Start a new chat.",
+    "invalid_messages": "Something is wrong with this conversation. Start a new chat.",
+    "forbidden": "You don't have permission to do this."
   },
   "dashboard": {
     "welcome": "Welcome, {name}",
@@ -377,5 +386,30 @@
     "knowledge": "Upload documents so your agents can answer from your own information.",
     "integrations": "Connect Gmail, Google Sheets, webhooks and more through secure, approved connections.",
     "analytics": "Usage, costs and how well each agent performs."
+  },
+  "playground": {
+    "title": "Try AI",
+    "subtitle": "Chat with a model to see how Wasl's agents will think. Each reply shows its tokens and cost.",
+    "model": "Model",
+    "free": "Free",
+    "testBanner": "You're using the free test model. It gives sample replies so you can try the app at no cost. Real AI answers start once an Anthropic or OpenAI key is added on the server.",
+    "system": "Instructions (optional)",
+    "systemPlaceholder": "e.g. You are a friendly marketing assistant for a coffee shop in Riyadh.",
+    "placeholder": "Write a message in Arabic or English...",
+    "send": "Send",
+    "stop": "Stop",
+    "clear": "New chat",
+    "empty": "Start by writing a message below.",
+    "you": "You",
+    "assistant": "Wasl",
+    "thinking": "Writing...",
+    "stats": "{in} in · {out} out tokens · {cost} · {secs}s",
+    "cutOff": "The reply was cut off because it reached the length limit.",
+    "refused": "The model declined to answer this request.",
+    "usageTitle": "This month",
+    "usageCalls": "Model calls",
+    "usageCost": "Cost",
+    "noUsage": "No model calls yet this month.",
+    "testModel": "Wasl test model (free)"
   }
 }
