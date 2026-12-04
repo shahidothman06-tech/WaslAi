@@ -1,7 +1,59 @@
-# Wasl AI
+# Wasl AI · وصل
 
 **Intelligent Agents. Smarter Business.**
 
 An AI agent platform for Saudi businesses (Arabic and English), where users create, discover and run AI agents that use tools, automate workflows and deliver results.
 
-Status: planning. See [docs/](docs/README.md) for the architecture, database schema, roadmap and cost plan.
+Planning docs (architecture, database schema, roadmap, costs): [docs/](docs/README.md).
+
+## Repository layout
+
+```
+apps/api   FastAPI backend (Python 3.12, uv, SQLAlchemy, Alembic)
+apps/web   Next.js frontend (TypeScript, Tailwind)
+infra      Docker Compose for the full stack
+docs       Planning documents
+```
+
+## Run everything with Docker
+
+```bash
+docker compose -f infra/docker-compose.yml up --build
+```
+
+Then open http://localhost:3000. The page shows "API connected" when the frontend, backend and database are all talking. API docs: http://localhost:8000/api/docs.
+
+## Run for development (hot reload)
+
+Prerequisites: Docker, [uv](https://docs.astral.sh/uv/), Node.js 22.
+
+```bash
+# 1. Database only
+docker compose -f infra/docker-compose.yml up -d db
+
+# 2. Backend  (http://localhost:8000)
+cd apps/api
+cp .env.example .env
+uv sync
+uv run alembic upgrade head
+uv run uvicorn app.main:app --reload
+
+# 3. Frontend (http://localhost:3000), in another terminal
+cd apps/web
+npm install
+npm run dev
+```
+
+The frontend proxies `/api/*` to the backend, so the browser only ever talks to one origin.
+
+## Checks (same as CI)
+
+```bash
+cd apps/api && uv run ruff check . && uv run ruff format --check . && uv run mypy app && uv run pytest
+cd apps/web && npm run lint && npm run typecheck && npm run build
+```
+
+## Rules of the road
+
+- Never put API keys or secrets in frontend code or in git. Use `.env` files (ignored) and see the `.env.example` files.
+- One milestone per pull request, with tests. CI must be green before merging.
