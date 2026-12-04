@@ -46,6 +46,21 @@ npm run dev
 
 The frontend proxies `/api/*` to the backend, so the browser only ever talks to one origin.
 
+## AI models
+
+Out of the box Wasl uses a **free built-in test model**: no key, no cost. It streams sample
+replies so you can try every screen. Open **Try AI** in the dashboard sidebar to chat with it.
+
+To get real answers, put a key in `infra/.env` (never in code or chat) and restart:
+
+```bash
+ANTHROPIC_API_KEY=sk-ant-...   # Claude Haiku / Sonnet / Opus
+OPENAI_API_KEY=sk-...          # GPT-5.4 mini / nano
+```
+
+Models with a key appear in the model picker automatically. Every call is logged to
+`usage_events` with its tokens and cost in US dollars.
+
 ## Checks (same as CI)
 
 ```bash

@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -34,6 +34,21 @@ class Settings(BaseSettings):
     # Token lifetimes
     verify_email_ttl_hours: int = 48
     reset_password_ttl_minutes: int = 60
+
+    # AI models. Keys live only in server environment variables, never in the browser.
+    anthropic_api_key: SecretStr | None = None
+    openai_api_key: SecretStr | None = None
+    enable_test_model: bool = True  # free built-in model that needs no key
+    default_model: str | None = None  # e.g. "anthropic:claude-haiku-5-5"
+    test_model_delay_ms: int = 25  # makes the test model stream like a real one
+    llm_timeout_seconds: float = 120.0
+    llm_max_retries: int = 3
+    playground_max_chars: int = 4000
+
+    @field_validator("anthropic_api_key", "openai_api_key", "default_model", mode="before")
+    @classmethod
+    def blank_is_none(cls, value: object) -> object:
+        return None if isinstance(value, str) and not value.strip() else value
 
     @property
     def is_production(self) -> bool:

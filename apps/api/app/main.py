@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api.routes import auth, health, workspaces
+from app.api.routes import auth, health, models, workspaces
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.logging import configure_logging, get_logger
@@ -37,7 +37,7 @@ def create_app() -> FastAPI:
     app.add_middleware(OriginCheckMiddleware, allowed_origins=settings.allowed_origins)
     app.add_middleware(RequestContextMiddleware)
     register_error_handlers(app)
-    for router in (health.router, auth.router, workspaces.router):
+    for router in (health.router, auth.router, workspaces.router, models.router):
         app.include_router(router, prefix="/api")
     return app
 

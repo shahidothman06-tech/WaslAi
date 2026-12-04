@@ -27,7 +27,7 @@ test("overview shows live stats, recent activity and the quick-create button", a
 test("every sidebar section opens", async ({ page, isMobile }) => {
   test.skip(isMobile, "sidebar is a slide-out menu on mobile");
   await page.goto("/en/dashboard");
-  for (const name of ["Explore Agents", "My Agents", "Agent Builder", "Automations", "Knowledge Base", "Integrations", "Analytics", "Settings"]) {
+  for (const name of ["Explore Agents", "My Agents", "Agent Builder", "Try AI", "Automations", "Knowledge Base", "Integrations", "Analytics", "Settings"]) {
     await page.getByRole("navigation").getByRole("link", { name }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
     await expect(page.getByRole("navigation").getByRole("link", { name })).toHaveAttribute("aria-current", "page");

@@ -2,6 +2,7 @@
 
 from app.models.activity import ActivityLog
 from app.models.identity import AuthToken, Session, User
+from app.models.usage import UsageEvent
 from app.models.workspace import Plan, Workspace, WorkspaceMember, WorkspaceRole
 
 __all__ = [
@@ -9,6 +10,7 @@ __all__ = [
     "AuthToken",
     "Plan",
     "Session",
+    "UsageEvent",
     "User",
     "Workspace",
     "WorkspaceMember",
