@@ -46,7 +46,7 @@ jobs:
       - run: uv run pytest -q
 
   web:
-    name: Web (lint, types, build)
+    name: Web (lint, types, tests, build)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -61,6 +61,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm test
       - run: npm run build
 
   docker:
