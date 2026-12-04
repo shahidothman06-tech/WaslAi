@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Brand tokens. The full design system (dark/light themes, components) arrives in Milestone 1.2. */
+:root {
+  --navy: #0b1530;
+  --electric: #2563ff;
+  --violet: #7c5cff;
+  --background: #ffffff;
+  --foreground: #0b1530;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-electric: var(--electric);
+  --color-violet: var(--violet);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1530;
+    --foreground: #f5f7ff;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+}

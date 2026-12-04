@@ -1,0 +1,47 @@
+# Full local stack: Postgres (+pgvector), FastAPI, Next.js.
+# Usage (from the repo root):  docker compose -f infra/docker-compose.yml up --build
+# Then open http://localhost:3000
+# n8n and Caddy are added in later milestones.
+name: wasl
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wasl}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wasl}
+      POSTGRES_DB: ${POSTGRES_DB:-wasl}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ../apps/api
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      LOG_JSON: ${LOG_JSON:-false}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-wasl}:${POSTGRES_PASSWORD:-wasl}@db:5432/${POSTGRES_DB:-wasl}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  web:
+    build:
+      context: ../apps/web
+      args:
+        API_INTERNAL_URL: http://api:8000
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  pgdata:
