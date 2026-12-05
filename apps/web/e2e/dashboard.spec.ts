@@ -21,7 +21,7 @@ test("overview shows live stats, recent activity and the quick-create button", a
 
   await page.getByRole("link", { name: "إنشاء وكيل" }).click();
   await expect(page).toHaveURL(/\/ar\/dashboard\/builder$/);
-  await expect(page.getByText("يصل في المرحلة ٢")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("منشئ الوكلاء");
 });
 
 test("every sidebar section opens", async ({ page, isMobile }) => {

@@ -316,11 +316,12 @@
     "provider_error": "The AI provider returned an error. Try again.",
     "too_long": "This conversation is too long. Start a new chat.",
     "invalid_messages": "Something is wrong with this conversation. Start a new chat.",
-    "forbidden": "You don't have permission to do this."
+    "forbidden": "You don't have permission to do this.",
+    "agent_limit": "This workspace has reached its agent limit."
   },
   "dashboard": {
     "welcome": "Welcome, {name}",
-    "intro": "Your workspace is ready. Agents, automations and analytics arrive in the next milestones.",
+    "intro": "Your workspace is ready. Build your first agent, then test it right away.",
     "workspace": "Workspace",
     "plan": "Plan",
     "role": "Role",
@@ -347,7 +348,7 @@
     "agentPerformance": "Agent performance",
     "noPerformance": "Performance appears here once your agents start working.",
     "getStarted": "Get started",
-    "getStartedBody": "Your first agents arrive in Phase 2: pick a ready-made agent or build your own from a description.",
+    "getStartedBody": "Describe what you need in a sentence or two and Wasl drafts the agent for you. Ready-made agents arrive soon.",
     "loadError": "Couldn't load the dashboard.",
     "retry": "Try again",
     "actions": {
@@ -356,7 +357,12 @@
       "user_profile_updated": "Profile updated",
       "user_password_changed": "Password changed",
       "user_password_reset": "Password reset",
-      "user_email_verified": "Email verified"
+      "user_email_verified": "Email verified",
+      "agent_created": "Agent created",
+      "agent_published": "Agent published",
+      "agent_draft": "Agent moved to draft",
+      "agent_archived": "Agent archived",
+      "agent_deleted": "Agent deleted"
     }
   },
   "settings": {
@@ -411,5 +417,87 @@
     "usageCost": "Cost",
     "noUsage": "No model calls yet this month.",
     "testModel": "Wasl test model (free)"
+  },
+  "agents": {
+    "title": "My Agents",
+    "subtitle": "The agents in your workspace. Open one to edit it and test it.",
+    "new": "New agent",
+    "emptyTitle": "No agents yet",
+    "emptyBody": "Describe what you need in a sentence or two and Wasl drafts the agent for you.",
+    "showArchived": "Show archived",
+    "updated": "Updated {when}",
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "loadError": "Couldn't load your agents.",
+    "notFound": "This agent doesn't exist or was deleted."
+  },
+  "builder": {
+    "title": "Agent Builder",
+    "subtitle": "Describe the agent you need. Wasl drafts its setup, and you can change anything before saving.",
+    "describeLabel": "What should your agent do?",
+    "describePlaceholder": "e.g. An agent that answers customer questions about orders and delivery for my online perfume store in Jeddah, politely and in Arabic.",
+    "describeHint": "One or two sentences is enough. Write in Arabic or English.",
+    "draft": "Draft my agent",
+    "drafting": "Drafting...",
+    "scratch": "Start from scratch",
+    "draftedBy": "Drafted from your description. Review it and change anything you like.",
+    "draftedByTemplate": "Drafted from a ready-made template, because no real AI model is connected yet. Edit it to fit your business.",
+    "create": "Create agent",
+    "creating": "Creating...",
+    "back": "Back",
+    "fields": {
+      "identity": "Identity",
+      "identityBody": "How the agent appears to your team.",
+      "name": "Name",
+      "avatar": "Icon (emoji)",
+      "description": "Short description",
+      "behaviour": "Behaviour",
+      "behaviourBody": "How the agent talks and what it tries to achieve.",
+      "personality": "Personality and tone",
+      "personalityPlaceholder": "e.g. Friendly, professional, uses simple words.",
+      "objectives": "Objectives",
+      "addObjective": "Add objective",
+      "removeObjective": "Remove objective",
+      "objectivePlaceholder": "e.g. Answer questions about delivery times",
+      "instructions": "Instructions",
+      "instructionsHint": "The main guidance the agent follows. Write it like you're briefing a new employee.",
+      "brain": "Model and tools",
+      "brainBody": "Which AI model powers the agent and what it can do.",
+      "model": "Model",
+      "modelUnavailable": "This model isn't available on the server right now. Pick another one.",
+      "tools": "Tools",
+      "toolsHint": "Tools start working in the next update. Anything that leaves Wasl will always ask for your approval first."
+    },
+    "tools": {
+      "datetime": "Date and time",
+      "calculator": "Calculator",
+      "web_fetch": "Read web pages",
+      "draft_email": "Draft emails",
+      "create_document": "Create documents"
+    },
+    "risk": {
+      "read": "Reads only",
+      "draft": "Creates drafts",
+      "external": "Needs approval"
+    }
+  },
+  "editor": {
+    "save": "Save changes",
+    "saving": "Saving...",
+    "saved": "Saved.",
+    "unsaved": "Unsaved changes",
+    "publish": "Publish",
+    "unpublish": "Move to draft",
+    "archive": "Archive",
+    "restore": "Restore",
+    "version": "Version {n}",
+    "testTitle": "Test your agent",
+    "testBody": "Chat with the agent as it's saved now.",
+    "testUnsaved": "Save your changes to test them.",
+    "newChat": "New chat",
+    "testEmpty": "Send a message to see how your agent answers."
   }
 }

@@ -1,7 +1,6 @@
 """AI models: list what's available, try one in the playground, see this month's usage."""
 
-import json
-from collections.abc import AsyncIterator
+import uuid
 from decimal import Decimal
 from typing import Annotated, Literal
 
@@ -10,24 +9,23 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from app.api.deps import CurrentUser, require_role
+from app.api.sse import stream_turn
 from app.core.config import get_settings
 from app.core.errors import AppError
-from app.core.logging import get_logger
 from app.core.rate_limit import rate_limiter
-from app.db.session import DbSession, get_sessionmaker
+from app.db.session import DbSession
 from app.llm import registry
-from app.llm.base import ChatMessage, LLMError, TextDelta
+from app.llm.base import ChatMessage, LLMError
 from app.models import Workspace, WorkspaceMember, WorkspaceRole
 from app.services import chat
 
 router = APIRouter(tags=["models"])
-log = get_logger(__name__)
 
 Membership = tuple[Workspace, WorkspaceMember]
 MemberAccess = Annotated[Membership, Depends(require_role(WorkspaceRole.member))]
 ViewerAccess = Annotated[Membership, Depends(require_role(WorkspaceRole.viewer))]
 
-PLAYGROUND_RATE_PER_MINUTE = 20
+CHAT_RATE_PER_MINUTE = 20
 
 
 class ModelOut(BaseModel):
@@ -74,70 +72,40 @@ class MessageIn(BaseModel):
     content: str = Field(min_length=1)
 
 
-class PlaygroundIn(BaseModel):
+class ChatIn(BaseModel):
     model: str | None = None
     system: str | None = Field(default=None, max_length=4000)
     messages: list[MessageIn] = Field(min_length=1, max_length=20)
 
 
-def sse(event: str, data: object) -> str:
-    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+def check_chat(body: ChatIn, user_id: uuid.UUID) -> None:
+    """Shared checks for chat endpoints: per-user rate limit, last turn is the user's, size cap."""
+    rate_limiter.hit(f"llm:{user_id}", CHAT_RATE_PER_MINUTE)
+    if body.messages[-1].role != "user":
+        raise AppError("The last message must be from the user", code="invalid_messages")
+    if sum(len(m.content) for m in body.messages) > get_settings().playground_max_chars:
+        raise AppError("The conversation is too long", code="too_long")
+
+
+def to_messages(body: ChatIn) -> list[ChatMessage]:
+    return [ChatMessage(role=m.role, content=m.content) for m in body.messages]
 
 
 @router.post("/workspaces/{workspace_id}/playground")
-async def playground(
-    body: PlaygroundIn, access: MemberAccess, user: CurrentUser
-) -> StreamingResponse:
-    """Stream a model reply as Server-Sent Events: `delta`* then `done` (or `error`)."""
+async def playground(body: ChatIn, access: MemberAccess, user: CurrentUser) -> StreamingResponse:
+    """Chat with a model directly (no agent). Streams Server-Sent Events."""
     workspace, _ = access
-    settings = get_settings()
-    rate_limiter.hit(f"llm:{user.id}", PLAYGROUND_RATE_PER_MINUTE)
-    if body.messages[-1].role != "user":
-        raise AppError("The last message must be from the user", code="invalid_messages")
-    if sum(len(m.content) for m in body.messages) > settings.playground_max_chars:
-        raise AppError("The conversation is too long", code="too_long")
+    check_chat(body, user.id)
     try:
         model = registry.resolve(body.model)
     except LLMError as exc:
         raise AppError(str(exc), code=exc.code) from exc
-
-    messages = [ChatMessage(role=m.role, content=m.content) for m in body.messages]
-    sessionmaker = get_sessionmaker()
-
-    async def events() -> AsyncIterator[str]:
-        try:
-            async for event in chat.run_turn(
-                sessionmaker,
-                workspace_id=workspace.id,
-                user_id=user.id,
-                model=model,
-                messages=messages,
-                system=body.system,
-                max_tokens=1024,
-            ):
-                if isinstance(event, TextDelta):
-                    yield sse("delta", {"text": event.text})
-                elif isinstance(event, chat.TurnDone):
-                    u = event.result.usage
-                    yield sse(
-                        "done",
-                        {
-                            "model": event.model.id,
-                            "stop_reason": event.result.stop_reason,
-                            "input_tokens": u.input_tokens + u.cached_tokens,
-                            "output_tokens": u.output_tokens,
-                            "cost_usd": str(event.cost_usd),
-                            "latency_ms": event.latency_ms,
-                        },
-                    )
-        except LLMError as exc:
-            log.warning("llm_error", code=exc.code, model=model.id)
-            yield sse("error", {"code": exc.code, "message": str(exc), "retryable": exc.retryable})
-
-    return StreamingResponse(
-        events(),
-        media_type="text/event-stream",
-        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    return stream_turn(
+        workspace_id=workspace.id,
+        user_id=user.id,
+        model=model,
+        messages=to_messages(body),
+        system=body.system,
     )
 
 

@@ -11,8 +11,6 @@ import { getDictionary, getLocale } from "@/lib/i18n/dictionaries";
 // Sections that are planned but not built yet, with the roadmap phase that delivers them.
 const SECTIONS = {
   explore: { nav: "explore", phase: 3 },
-  agents: { nav: "myAgents", phase: 2 },
-  builder: { nav: "builder", phase: 2 },
   automations: { nav: "automations", phase: 4 },
   knowledge: { nav: "knowledge", phase: 3 },
   integrations: { nav: "integrations", phase: 4 },

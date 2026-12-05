@@ -4,11 +4,19 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from app.api.deps import require_role
 from app.db.session import DbSession
-from app.models import ActivityLog, User, Workspace, WorkspaceMember, WorkspaceRole
+from app.models import (
+    ActivityLog,
+    Agent,
+    AgentStatus,
+    User,
+    Workspace,
+    WorkspaceMember,
+    WorkspaceRole,
+)
 
 router = APIRouter(prefix="/workspaces", tags=["workspaces"])
 
@@ -89,10 +97,15 @@ async def _recent_activity(db: DbSession, workspace_id: uuid.UUID, limit: int) -
 
 @router.get("/{workspace_id}/overview")
 async def overview(m: ViewerAccess, db: DbSession) -> OverviewOut:
-    """Dashboard numbers. Agents, workflows and tasks are counted from Phase 2 onward."""
+    """Dashboard numbers. Workflows and tasks are counted once those features exist."""
     workspace, _ = m
+    total_agents = await db.scalar(
+        select(func.count())
+        .select_from(Agent)
+        .where(Agent.workspace_id == workspace.id, Agent.status != AgentStatus.archived)
+    )
     return OverviewOut(
-        stats=OverviewStats(total_agents=0, active_workflows=0, tasks_completed=0),
+        stats=OverviewStats(total_agents=total_agents or 0, active_workflows=0, tasks_completed=0),
         recent_activity=await _recent_activity(db, workspace.id, 8),
         agent_performance=[],
     )

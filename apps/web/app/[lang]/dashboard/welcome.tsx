@@ -13,7 +13,7 @@ import { useI18n } from "@/lib/i18n/provider";
 
 type Overview = {
   stats: { total_agents: number; active_workflows: number; tasks_completed: number };
-  recent_activity: { id: number; action: string; actor_name: string | null; created_at: string }[];
+  recent_activity: { id: number; action: string; actor_name: string | null; metadata?: { name?: unknown }; created_at: string }[];
   agent_performance: { agent_id: string; name: string; tasks_completed: number; success_rate: number }[];
 };
 
@@ -124,7 +124,12 @@ export function Welcome() {
                     <li key={a.id} className="flex items-start gap-3 text-sm">
                       <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-hidden />
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium">{t.dashboard.actions[key] ?? a.action}</p>
+                        <p className="font-medium">
+                          {t.dashboard.actions[key] ?? a.action}
+                          {typeof a.metadata?.name === "string" && (
+                            <span className="text-muted-foreground"> · {a.metadata.name}</span>
+                          )}
+                        </p>
                         <p className="truncate text-xs text-muted-foreground">
                           {a.actor_name && `${a.actor_name} · `}
                           <time dateTime={a.created_at}>{timeAgo(a.created_at, locale)}</time>

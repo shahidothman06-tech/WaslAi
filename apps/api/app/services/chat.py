@@ -6,6 +6,7 @@ from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
+from typing import Any
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -38,12 +39,14 @@ async def record_usage(
     usage: Usage,
     latency_ms: int | None,
     kind: str = "chat",
+    agent_id: uuid.UUID | None = None,
 ) -> Decimal:
     cost = model.cost(usage)
     db.add(
         UsageEvent(
             workspace_id=workspace_id,
             user_id=user_id,
+            agent_id=agent_id,
             kind=kind,
             provider=model.provider,
             model=model.model,
@@ -67,6 +70,8 @@ async def run_turn(
     messages: list[ChatMessage],
     system: str | None = None,
     max_tokens: int = 2048,
+    agent_id: uuid.UUID | None = None,
+    kind: str = "chat",
 ) -> AsyncIterator[ChatEvent | TurnDone]:
     """Stream one model reply. Usage is saved even if the reply was cut short by max_tokens.
 
@@ -94,6 +99,8 @@ async def run_turn(
             model=model,
             usage=result.usage,
             latency_ms=latency_ms,
+            agent_id=agent_id,
+            kind=kind,
         )
     log.info(
         "llm_turn",
@@ -115,6 +122,16 @@ class ModelUsage:
     input_tokens: int
     output_tokens: int
     cost_usd: Decimal
+
+
+async def complete(sessionmaker: async_sessionmaker[AsyncSession], **kwargs: Any) -> TurnDone:
+    """Run a turn without streaming and return the final result."""
+    done: TurnDone | None = None
+    async for event in run_turn(sessionmaker, **kwargs):
+        if isinstance(event, TurnDone):
+            done = event
+    assert done is not None  # run_turn always ends with TurnDone or raises
+    return done
 
 
 async def month_usage(db: AsyncSession, workspace_id: uuid.UUID) -> list[ModelUsage]:

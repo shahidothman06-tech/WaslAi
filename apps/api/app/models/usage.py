@@ -10,7 +10,7 @@ from app.db.base import Base
 
 
 class UsageEvent(Base):
-    """One billable model call. Agent and conversation links are added with those tables."""
+    """One billable model call. The conversation link is added with that table."""
 
     __tablename__ = "usage_events"
     __table_args__ = (Index("ix_usage_events_workspace_created", "workspace_id", "created_at"),)
@@ -21,6 +21,9 @@ class UsageEvent(Base):
     )
     user_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL")
+    )
+    agent_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("agents.id", ondelete="SET NULL")
     )
     kind: Mapped[str] = mapped_column(String(20), nullable=False)  # chat, embedding, web_search
     provider: Mapped[str] = mapped_column(String(20), nullable=False)
